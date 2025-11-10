@@ -9,7 +9,7 @@ Disallow: /private/
 Disallow: /*.json$
 
 # Sitemap location
-Sitemap: https://moskitosoftware.com.br/sitemap.xml
+Sitemap: https://moskito-software.netlify.app/sitemap.xml
 
 # Crawl-delay for all bots
 Crawl-delay: 10
