@@ -187,8 +187,8 @@
           <li><a href="#home">Início</a></li>
           <li><a href="#about">Sobre</a></li>
           <li><a href="#services">Serviços</a></li>
-          <li><a href="#numbers">Resultados</a></li>
-          <li><a href="#locations">Localização</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#pedido">Solicitar</a></li>
           <li><a href="#contact">Contato</a></li>
         </ul>
       </div>
@@ -331,8 +331,267 @@
     </div>
   </section>
 
+  <!-- Produtos Section -->
+  <section id="produtos" class="section bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2>Nossos Produtos</h2>
+      
+      <div class="produtos-grid">
+        <div class="produto-card" data-aos="fade-up">
+          <div class="produto-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3>Sistema ERP Empresarial</h3>
+          <p class="produto-desc">Gestão completa integrada para sua empresa</p>
+          <ul class="produto-features">
+            <li><i class="fas fa-check"></i> Controle Financeiro</li>
+            <li><i class="fas fa-check"></i> Gestão de Estoque</li>
+            <li><i class="fas fa-check"></i> Vendas e Compras</li>
+            <li><i class="fas fa-check"></i> Relatórios Gerenciais</li>
+          </ul>
+          <p class="produto-preco">A partir de R$ 2.500/mês</p>
+          <button class="produto-button" onclick="scrollToPedido('Sistema ERP Empresarial')">Solicitar</button>
+        </div>
+
+        <div class="produto-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="produto-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>App Mobile Personalizado</h3>
+          <p class="produto-desc">Aplicativo nativo para iOS e Android</p>
+          <ul class="produto-features">
+            <li><i class="fas fa-check"></i> Design Customizado</li>
+            <li><i class="fas fa-check"></i> Push Notifications</li>
+            <li><i class="fas fa-check"></i> Integração com APIs</li>
+            <li><i class="fas fa-check"></i> Manutenção Inclusa</li>
+          </ul>
+          <p class="produto-preco">A partir de R$ 15.000</p>
+          <button class="produto-button" onclick="scrollToPedido('App Mobile Personalizado')">Solicitar</button>
+        </div>
+
+        <div class="produto-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="produto-icon">
+            <i class="fas fa-cloud"></i>
+          </div>
+          <h3>Cloud Infrastructure</h3>
+          <p class="produto-desc">Infraestrutura em nuvem escalável</p>
+          <ul class="produto-features">
+            <li><i class="fas fa-check"></i> Servidores Dedicados</li>
+            <li><i class="fas fa-check"></i> Backup Automático</li>
+            <li><i class="fas fa-check"></i> SSL Grátis</li>
+            <li><i class="fas fa-check"></i> Suporte 24/7</li>
+          </ul>
+          <p class="produto-preco">A partir de R$ 800/mês</p>
+          <button class="produto-button" onclick="scrollToPedido('Cloud Infrastructure')">Solicitar</button>
+        </div>
+
+        <div class="produto-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="produto-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Site Institucional</h3>
+          <p class="produto-desc">Website profissional responsivo</p>
+          <ul class="produto-features">
+            <li><i class="fas fa-check"></i> Design Moderno</li>
+            <li><i class="fas fa-check"></i> SEO Otimizado</li>
+            <li><i class="fas fa-check"></i> Responsivo</li>
+            <li><i class="fas fa-check"></i> CMS Integrado</li>
+          </ul>
+          <p class="produto-preco">A partir de R$ 3.500</p>
+          <button class="produto-button" onclick="scrollToPedido('Site Institucional')">Solicitar</button>
+        </div>
+
+        <div class="produto-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="produto-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Segurança Cibernética</h3>
+          <p class="produto-desc">Proteção completa de dados</p>
+          <ul class="produto-features">
+            <li><i class="fas fa-check"></i> Auditoria de Segurança</li>
+            <li><i class="fas fa-check"></i> Firewall Avançado</li>
+            <li><i class="fas fa-check"></i> Antivírus Empresarial</li>
+            <li><i class="fas fa-check"></i> Monitoramento 24/7</li>
+          </ul>
+          <p class="produto-preco">A partir de R$ 1.200/mês</p>
+          <button class="produto-button" onclick="scrollToPedido('Segurança Cibernética')">Solicitar</button>
+        </div>
+
+        <div class="produto-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="produto-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Business Intelligence</h3>
+          <p class="produto-desc">Análise de dados e dashboards</p>
+          <ul class="produto-features">
+            <li><i class="fas fa-check"></i> Dashboards Interativos</li>
+            <li><i class="fas fa-check"></i> Relatórios Customizados</li>
+            <li><i class="fas fa-check"></i> Análise Preditiva</li>
+            <li><i class="fas fa-check"></i> Integração de Dados</li>
+          </ul>
+          <p class="produto-preco">A partir de R$ 4.000/mês</p>
+          <button class="produto-button" onclick="scrollToPedido('Business Intelligence')">Solicitar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulário de Pedido -->
+  <section id="pedido" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2>Solicite seu Produto</h2>
+      <div class="pedido-form-container">
+        <form id="pedidoForm" ng-submit="enviarPedido()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="produtoSelecionado"><i class="fas fa-shopping-cart"></i> Produto de Interesse *</label>
+              <select id="produtoSelecionado" ng-model="pedido.produto" required>
+                <option value="">Selecione um produto</option>
+                <option value="Sistema ERP Empresarial">Sistema ERP Empresarial</option>
+                <option value="App Mobile Personalizado">App Mobile Personalizado</option>
+                <option value="Cloud Infrastructure">Cloud Infrastructure</option>
+                <option value="Site Institucional">Site Institucional</option>
+                <option value="Segurança Cibernética">Segurança Cibernética</option>
+                <option value="Business Intelligence">Business Intelligence</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">Dados Pessoais</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nomeCompleto"><i class="fas fa-user"></i> Nome Completo *</label>
+              <input type="text" id="nomeCompleto" ng-model="pedido.nome" placeholder="Digite seu nome completo" required>
+            </div>
+            <div class="form-group">
+              <label for="cpfCnpj"><i class="fas fa-id-card"></i> CPF/CNPJ *</label>
+              <input type="text" id="cpfCnpj" ng-model="pedido.cpfCnpj" placeholder="000.000.000-00" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="emailPedido"><i class="fas fa-envelope"></i> E-mail *</label>
+              <input type="email" id="emailPedido" ng-model="pedido.email" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="telefonePedido"><i class="fas fa-phone"></i> Telefone/WhatsApp *</label>
+              <input type="tel" id="telefonePedido" ng-model="pedido.telefone" placeholder="(66) 99999-9999" required>
+            </div>
+          </div>
+
+          <div class="form-section-title">Dados da Empresa</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nomeEmpresa"><i class="fas fa-building"></i> Nome da Empresa *</label>
+              <input type="text" id="nomeEmpresa" ng-model="pedido.empresa" placeholder="Nome da sua empresa" required>
+            </div>
+            <div class="form-group">
+              <label for="segmento"><i class="fas fa-industry"></i> Segmento</label>
+              <select id="segmento" ng-model="pedido.segmento">
+                <option value="">Selecione</option>
+                <option value="Agronegócio">Agronegócio</option>
+                <option value="Comércio">Comércio</option>
+                <option value="Indústria">Indústria</option>
+                <option value="Serviços">Serviços</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Educação">Educação</option>
+                <option value="Tecnologia">Tecnologia</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">Endereço</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cep"><i class="fas fa-map-pin"></i> CEP</label>
+              <input type="text" id="cep" ng-model="pedido.cep" placeholder="00000-000">
+            </div>
+            <div class="form-group">
+              <label for="cidade"><i class="fas fa-city"></i> Cidade *</label>
+              <select id="cidade" ng-model="pedido.cidade" required>
+                <option value="">Selecione</option>
+                <option value="Rondonópolis">Rondonópolis</option>
+                <option value="Cuiabá">Cuiabá</option>
+                <option value="Jaciara">Jaciara</option>
+                <option value="Dom Aquino">Dom Aquino</option>
+                <option value="Campo Verde">Campo Verde</option>
+                <option value="São Pedro da Cipa">São Pedro da Cipa</option>
+                <option value="Outra">Outra</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="endereco"><i class="fas fa-map-marker-alt"></i> Endereço Completo</label>
+              <input type="text" id="endereco" ng-model="pedido.endereco" placeholder="Rua, número, bairro">
+            </div>
+          </div>
+
+          <div class="form-section-title">Detalhes do Projeto</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prazo"><i class="fas fa-calendar"></i> Prazo Desejado</label>
+              <select id="prazo" ng-model="pedido.prazo">
+                <option value="">Selecione</option>
+                <option value="Urgente (até 30 dias)">Urgente (até 30 dias)</option>
+                <option value="Médio (30-60 dias)">Médio (30-60 dias)</option>
+                <option value="Normal (60-90 dias)">Normal (60-90 dias)</option>
+                <option value="Flexível (+90 dias)">Flexível (+90 dias)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="orcamento"><i class="fas fa-dollar-sign"></i> Orçamento Disponível</label>
+              <select id="orcamento" ng-model="pedido.orcamento">
+                <option value="">Selecione</option>
+                <option value="Até R$ 5.000">Até R$ 5.000</option>
+                <option value="R$ 5.000 - R$ 10.000">R$ 5.000 - R$ 10.000</option>
+                <option value="R$ 10.000 - R$ 25.000">R$ 10.000 - R$ 25.000</option>
+                <option value="R$ 25.000 - R$ 50.000">R$ 25.000 - R$ 50.000</option>
+                <option value="Acima de R$ 50.000">Acima de R$ 50.000</option>
+                <option value="A definir">A definir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="descricao"><i class="fas fa-file-alt"></i> Descreva seu Projeto *</label>
+              <textarea id="descricao" ng-model="pedido.descricao" rows="6" placeholder="Conte-nos sobre seu projeto, necessidades específicas, funcionalidades desejadas..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="observacoes"><i class="fas fa-comments"></i> Observações Adicionais</label>
+              <textarea id="observacoes" ng-model="pedido.observacoes" rows="3" placeholder="Informações complementares, preferências de contato, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full-width checkbox-group">
+              <label>
+                <input type="checkbox" ng-model="pedido.aceiteTermos" required>
+                <span>Aceito receber contato da Moskito Software sobre meu pedido *</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-pedido-button">
+              <i class="fas fa-paper-plane"></i> Enviar Pedido via WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Section -->
-  <section id="contact" class="section" data-aos="fade-up">
+  <section id="contact" class="section bg-light" data-aos="fade-up">
     <div class="container">
       <h2>Entre em Contato</h2>
       <div class="contact-grid">

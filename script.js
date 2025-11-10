@@ -4,11 +4,52 @@ var app = angular.module('moskitoApp', []);
 
 app.controller('MainController', function($scope) {
   $scope.formData = {};
+  $scope.pedido = {};
   
   $scope.submitForm = function() {
     console.log('Form submitted:', $scope.formData);
     alert('Obrigado! Entraremos em contato em breve.');
     $scope.formData = {};
+  };
+
+  $scope.enviarPedido = function() {
+    // Montar mensagem para WhatsApp
+    let mensagem = `🛒 *NOVO PEDIDO - MOSKITO SOFTWARE*\n\n`;
+    mensagem += `📦 *Produto:* ${$scope.pedido.produto}\n\n`;
+    mensagem += `👤 *DADOS PESSOAIS*\n`;
+    mensagem += `Nome: ${$scope.pedido.nome}\n`;
+    mensagem += `CPF/CNPJ: ${$scope.pedido.cpfCnpj}\n`;
+    mensagem += `Email: ${$scope.pedido.email}\n`;
+    mensagem += `Telefone: ${$scope.pedido.telefone}\n\n`;
+    mensagem += `🏢 *DADOS DA EMPRESA*\n`;
+    mensagem += `Empresa: ${$scope.pedido.empresa}\n`;
+    mensagem += `Segmento: ${$scope.pedido.segmento || 'Não informado'}\n\n`;
+    mensagem += `📍 *ENDEREÇO*\n`;
+    mensagem += `Cidade: ${$scope.pedido.cidade}\n`;
+    mensagem += `CEP: ${$scope.pedido.cep || 'Não informado'}\n`;
+    mensagem += `Endereço: ${$scope.pedido.endereco || 'Não informado'}\n\n`;
+    mensagem += `📋 *DETALHES DO PROJETO*\n`;
+    mensagem += `Prazo: ${$scope.pedido.prazo || 'Não informado'}\n`;
+    mensagem += `Orçamento: ${$scope.pedido.orcamento || 'Não informado'}\n\n`;
+    mensagem += `📝 *DESCRIÇÃO*\n${$scope.pedido.descricao}\n\n`;
+    
+    if ($scope.pedido.observacoes) {
+      mensagem += `💬 *OBSERVAÇÕES*\n${$scope.pedido.observacoes}\n\n`;
+    }
+    
+    mensagem += `⏰ Enviado em: ${new Date().toLocaleString('pt-BR')}`;
+
+    // Codificar mensagem para URL
+    const mensagemCodificada = encodeURIComponent(mensagem);
+    
+    // Número do WhatsApp (66987686854)
+    const numeroWhatsApp = '5566987686854';
+    
+    // Redirecionar para WhatsApp
+    window.open(`https://wa.me/${numeroWhatsApp}?text=${mensagemCodificada}`, '_blank');
+    
+    // Limpar formulário
+    $scope.pedido = {};
   };
 });
 
@@ -236,5 +277,33 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// Função para scroll até formulário de pedido e preencher produto
+function scrollToPedido(produto) {
+  const pedidoSection = document.getElementById('pedido');
+  const produtoSelect = document.getElementById('produtoSelecionado');
+  
+  if (pedidoSection) {
+    pedidoSection.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+    
+    // Aguardar scroll e preencher produto
+    setTimeout(() => {
+      if (produtoSelect) {
+        produtoSelect.value = produto;
+        produtoSelect.dispatchEvent(new Event('change'));
+        // Trigger Angular
+        const scope = angular.element(produtoSelect).scope();
+        if (scope) {
+          scope.$apply(() => {
+            scope.pedido.produto = produto;
+          });
+        }
+      }
+    }, 500);
+  }
+}
 
 console.log('Moskito Software - Website loaded successfully!');
