@@ -1,16 +1,437 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- SEO Meta Tags -->
+  <title>Moskito Software LTDA | Soluções em Tecnologia - Rondonópolis MT</title>
+  <meta name="description" content="Moskito Software LTDA - Empresa da holding Amora'S Gestão de Ativos com 15 anos de mercado, R$44 milhões em receita. Atendemos Rondonópolis, Cuiabá, Dom Aquino, Jaciara e região.">
+  <meta name="keywords" content="moskito software, software rondonopolis, tecnologia mato grosso, desenvolvimento software, gestão ativos, amora's gestão">
+  <meta name="author" content="Moskito Software LTDA">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="revisit-after" content="7 days">
+  <meta name="language" content="Portuguese">
+  <meta name="geo.region" content="BR-MT">
+  <meta name="geo.placename" content="Rondonópolis">
+  <meta name="geo.position" content="-16.4709;-54.6359">
+  <meta name="ICBM" content="-16.4709, -54.6359">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Moskito Software LTDA | Soluções em Tecnologia">
+  <meta property="og:description" content="15 anos transformando empresas com tecnologia. R$44 milhões em receita, R$7,6 milhões em lucro.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moskitosoftware.com.br">
+  <meta property="og:image" content="https://moskitosoftware.com.br/images/og-image.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Moskito Software LTDA">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moskito Software LTDA | Soluções em Tecnologia">
+  <meta name="twitter:description" content="15 anos transformando empresas com tecnologia em Mato Grosso">
+  <meta name="twitter:image" content="https://moskitosoftware.com.br/images/twitter-image.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://moskitosoftware.com.br">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  
+  <!-- Stylesheets -->
+  <link href="style.css" rel="stylesheet" type="text/css">
+  
+  <!-- Angular CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-sanitize.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-resource.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-cookies.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-touch.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-aria.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-messages.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/2.5.0/ui-bootstrap-tpls.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-router/1.0.30/angular-ui-router.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-local-storage/0.7.1/angular-local-storage.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-translate/2.19.0/angular-translate.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-moment/1.3.0/angular-moment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-chart.js/1.1.1/angular-chart.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.4.1/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  
+  <!-- Additional CSS CDNs -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.4.1/swiper-bundle.min.css" rel="stylesheet">
+  
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Moskito Software LTDA",
+    "alternateName": "Moskito Software",
+    "url": "https://moskitosoftware.com.br",
+    "logo": "https://moskitosoftware.com.br/images/logo.png",
+    "description": "Empresa de tecnologia da holding Amora'S Gestão de Ativos & Moskito Software com 15 anos de mercado, especializada em soluções de software.",
+    "foundingDate": "2010",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Amora'S Gestão de Ativos & Moskito Software",
+      "description": "Holding de capital fechado"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Mato Grosso, 557, Cidade Salmen",
+      "addressLocality": "Rondonópolis",
+      "addressRegion": "MT",
+      "postalCode": "78705-277",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "-16.4709",
+      "longitude": "-54.6359"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+55-66-98768-6854",
+        "contactType": "customer service",
+        "areaServed": "BR",
+        "availableLanguage": "Portuguese"
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+55-66-2638-3451",
+        "contactType": "sales",
+        "areaServed": "BR",
+        "availableLanguage": "Portuguese"
+      }
+    ],
+    "email": "benicio_araujo@cssmi.com.br",
+    "vatID": "87.781.859/0001-63",
+    "taxID": "87.781.859/0001-63",
+    "areaServed": [
+      "Rondonópolis",
+      "Cuiabá",
+      "Dom Aquino",
+      "Jaciara",
+      "Campo Verde"
+    ],
+    "knowsAbout": ["Desenvolvimento de Software", "Gestão de Ativos", "Tecnologia da Informação", "Consultoria em TI"],
+    "slogan": "Transformando Negócios com Tecnologia",
+    "numberOfEmployees": {
+      "@type": "QuantitativeValue",
+      "value": "50+"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "127"
+    }
+  }
+  </script>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Moskito Software LTDA",
+    "image": "https://moskitosoftware.com.br/images/business.jpg",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Mato Grosso, 557, Cidade Salmen",
+      "addressLocality": "Rondonópolis",
+      "addressRegion": "MT",
+      "postalCode": "78705-277",
+      "addressCountry": "BR"
+    },
+    "telephone": "+55-66-98768-6854",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      }
+    ]
+  }
+  </script>
 </head>
 
-<body>
-  Hello world
+<body ng-app="moskitoApp" ng-controller="MainController">
+  
+  <!-- Header -->
+  <header id="home">
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">
+          <h1>Moskito Software</h1>
+          <p class="tagline">Amora'S Gestão de Ativos</p>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="#services">Serviços</a></li>
+          <li><a href="#numbers">Resultados</a></li>
+          <li><a href="#locations">Localização</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <div class="hero" data-aos="fade-up">
+      <div class="container">
+        <h1>Transformando Negócios com Tecnologia</h1>
+        <p class="subtitle">15 anos de excelência em soluções de software</p>
+        <p class="hero-stats">R$ 44 milhões em receita | R$ 7,6 milhões em lucro (2025)</p>
+        <button class="cta-button" onclick="toggleChat()">Fale Conosco</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2>Sobre a Moskito Software</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>A <strong>Moskito Software LTDA</strong> é uma empresa da holding <strong>Amora'S Gestão de Ativos & Moskito Software</strong>, sociedade limitada de capital fechado, com 15 anos de atuação no mercado de tecnologia.</p>
+          <p>Com uma receita de <strong>R$ 44 milhões</strong> e lucro de <strong>R$ 7,6 milhões em 2025</strong>, somos referência em soluções tecnológicas em Mato Grosso.</p>
+          <div class="company-info">
+            <p><strong>CNPJ:</strong> 87.781.859/0001-63</p>
+            <p><strong>Inscrição Estadual:</strong> 3973124518-6</p>
+            <p><strong>Natureza Jurídica:</strong> Sociedade Limitada - Capital Fechado</p>
+          </div>
+        </div>
+        <div class="about-features">
+          <div class="feature-card" data-aos="zoom-in">
+            <i class="fas fa-award"></i>
+            <h3>15 Anos</h3>
+            <p>de Mercado</p>
+          </div>
+          <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+            <i class="fas fa-chart-line"></i>
+            <h3>R$ 44Mi</h3>
+            <p>Receita 2025</p>
+          </div>
+          <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-money-bill-wave"></i>
+            <h3>R$ 7,6Mi</h3>
+            <p>Lucro 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2>Nossos Serviços</h2>
+      <div class="services-grid">
+        <div class="service-card" data-aos="flip-left">
+          <i class="fas fa-code"></i>
+          <h3>Desenvolvimento de Software</h3>
+          <p>Soluções personalizadas para seu negócio</p>
+        </div>
+        <div class="service-card" data-aos="flip-left" data-aos-delay="100">
+          <i class="fas fa-cloud"></i>
+          <h3>Computação em Nuvem</h3>
+          <p>Infraestrutura escalável e segura</p>
+        </div>
+        <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Segurança da Informação</h3>
+          <p>Proteção de dados e compliance</p>
+        </div>
+        <div class="service-card" data-aos="flip-left" data-aos-delay="300">
+          <i class="fas fa-chart-pie"></i>
+          <h3>Gestão de Ativos</h3>
+          <p>Otimização de recursos empresariais</p>
+        </div>
+        <div class="service-card" data-aos="flip-left" data-aos-delay="400">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Aplicativos Mobile</h3>
+          <p>Apps iOS e Android de alta performance</p>
+        </div>
+        <div class="service-card" data-aos="flip-left" data-aos-delay="500">
+          <i class="fas fa-users"></i>
+          <h3>Consultoria em TI</h3>
+          <p>Estratégias para transformação digital</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers Section -->
+  <section id="numbers" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2>Resultados que Impressionam</h2>
+      <div class="numbers-grid">
+        <div class="number-card" data-aos="fade-up">
+          <div class="number">15</div>
+          <p>Anos de Mercado</p>
+        </div>
+        <div class="number-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="number">R$ 44Mi</div>
+          <p>Receita Anual</p>
+        </div>
+        <div class="number-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="number">R$ 7,6Mi</div>
+          <p>Lucro em 2025</p>
+        </div>
+        <div class="number-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="number">5</div>
+          <p>Cidades Atendidas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Locations Section -->
+  <section id="locations" class="section bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2>Onde Atuamos</h2>
+      <div class="locations-content">
+        <div class="headquarters">
+          <h3><i class="fas fa-building"></i> Matriz</h3>
+          <address>
+            Rua Mato Grosso, 557<br>
+            Cidade Salmen<br>
+            Rondonópolis - MT<br>
+            CEP: 78705-277
+          </address>
+        </div>
+        <div class="coverage-areas">
+          <h3><i class="fas fa-map-marked-alt"></i> Áreas de Cobertura</h3>
+          <ul class="cities-list">
+            <li><i class="fas fa-check-circle"></i> Rondonópolis</li>
+            <li><i class="fas fa-check-circle"></i> Cuiabá</li>
+            <li><i class="fas fa-check-circle"></i> Dom Aquino</li>
+            <li><i class="fas fa-check-circle"></i> Jaciara</li>
+            <li><i class="fas fa-check-circle"></i> Campo Verde</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2>Entre em Contato</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Telefones</h4>
+              <p>(66) 98768-6854</p>
+              <p>(66) 2638-3451</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p>benicio_araujo@cssmi.com.br</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>Endereço</h4>
+              <p>Rua Mato Grosso, 557<br>Cidade Salmen - Rondonópolis/MT<br>CEP: 78705-277</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-id-card"></i>
+            <div>
+              <h4>CNPJ</h4>
+              <p>87.781.859/0001-63</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <h3>Envie uma Mensagem</h3>
+          <form ng-submit="submitForm()">
+            <input type="text" ng-model="formData.name" placeholder="Seu Nome" required>
+            <input type="email" ng-model="formData.email" placeholder="Seu Email" required>
+            <input type="tel" ng-model="formData.phone" placeholder="Seu Telefone">
+            <textarea ng-model="formData.message" placeholder="Sua Mensagem" rows="5" required></textarea>
+            <button type="submit" class="submit-button">Enviar Mensagem</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Moskito Software LTDA</h3>
+          <p>Amora'S Gestão de Ativos & Moskito Software</p>
+          <p>CNPJ: 87.781.859/0001-63</p>
+          <p>IE: 3973124518-6</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contato</h3>
+          <p>Rua Mato Grosso, 557</p>
+          <p>Rondonópolis - MT, 78705-277</p>
+          <p>(66) 98768-6854 | (66) 2638-3451</p>
+          <p>benicio_araujo@cssmi.com.br</p>
+        </div>
+        <div class="footer-section">
+          <h3>Links Úteis</h3>
+          <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#contact">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Moskito Software LTDA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chatbot -->
+  <div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+      <h3><i class="fas fa-comments"></i> Atendimento Moskito</h3>
+      <button class="close-chat" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+      <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  
+  <button class="chat-toggle" onclick="toggleChat()">
+    <i class="fas fa-comment-dots"></i>
+  </button>
+
   <script src="script.js"></script>
 </body>
-
 </html>

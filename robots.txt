@@ -1,0 +1,38 @@
+
+# robots.txt for Moskito Software LTDA
+# https://moskitosoftware.com.br
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+
+# Sitemap location
+Sitemap: https://moskitosoftware.com.br/sitemap.xml
+
+# Crawl-delay for all bots
+Crawl-delay: 10
+
+# Specific bot configurations
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 10
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
