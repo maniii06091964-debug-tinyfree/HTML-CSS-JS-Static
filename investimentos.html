@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investimentos - Moskito Software | Fundos de Investimento</title>
+  <meta name="description" content="Invista em fundos da Moskito Software com rentabilidade de 4,4% ao mês. Investimento mínimo R$10.000,00. Rating soberano C- com perspectiva estável.">
+  <link rel="canonical" href="https://moskitosoftware.com.br/investimentos.html">
+  <link href="style.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="investApp" ng-controller="InvestController">
+  
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Moskito Software</h1>
+        <p class="tagline">Investimentos</p>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="vagas.html">Vagas</a></li>
+        <li><a href="#fundos">Fundos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero-invest">
+    <div class="container">
+      <h1>Invista no Futuro da Tecnologia</h1>
+      <p>Fundos de investimento com rentabilidade de 4,4% ao mês</p>
+      <div class="rating-badge">
+        <span class="rating">Rating Soberano C-</span>
+        <span class="perspectiva">Perspectiva Estável</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="fundos" class="section">
+    <div class="container">
+      <h2>Nossos Fundos de Investimento</h2>
+      
+      <div class="invest-info">
+        <div class="info-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>4,4% ao mês</h3>
+          <p>Rentabilidade</p>
+        </div>
+        <div class="info-card">
+          <i class="fas fa-money-bill-wave"></i>
+          <h3>R$ 10.000</h3>
+          <p>Investimento Mínimo</p>
+        </div>
+        <div class="info-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Rating C-</h3>
+          <p>Perspectiva Estável</p>
+        </div>
+      </div>
+
+      <div class="fundos-grid">
+        <div class="fundo-card" ng-repeat="fundo in fundos">
+          <div class="fundo-icon">
+            <i class="{{fundo.icon}}"></i>
+          </div>
+          <h3>{{fundo.nome}}</h3>
+          <p class="fundo-desc">{{fundo.descricao}}</p>
+          
+          <div class="fundo-details">
+            <div class="detail-item">
+              <span class="label">Rentabilidade:</span>
+              <span class="value">{{fundo.rentabilidade}}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Investimento Min:</span>
+              <span class="value">{{fundo.minimo}}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Prazo:</span>
+              <span class="value">{{fundo.prazo}}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Risco:</span>
+              <span class="value risk-{{fundo.risco}}">{{fundo.risco}}</span>
+            </div>
+          </div>
+          
+          <button class="invest-button" ng-click="investir(fundo)">Investir Agora</button>
+        </div>
+      </div>
+
+      <div class="bradesco-link">
+        <p>Operações bancárias através do Banco Bradesco</p>
+        <a href="https://banco.bradesco" target="_blank" class="bradesco-btn">
+          <i class="fas fa-university"></i> Acessar Banco Bradesco
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Investimento -->
+  <div class="modal" ng-class="{active: fundoSelecionado}" ng-click="fecharModal($event)">
+    <div class="modal-content" ng-click="$event.stopPropagation()">
+      <button class="close-modal" ng-click="fecharFundo()">&times;</button>
+      
+      <div ng-if="!investimentoConfirmado">
+        <h2>Investir em {{fundoSelecionado.nome}}</h2>
+        <p class="fundo-desc">{{fundoSelecionado.descricao}}</p>
+        
+        <div class="invest-summary">
+          <div class="summary-item">
+            <strong>Rentabilidade:</strong> {{fundoSelecionado.rentabilidade}}
+          </div>
+          <div class="summary-item">
+            <strong>Prazo:</strong> {{fundoSelecionado.prazo}}
+          </div>
+          <div class="summary-item">
+            <strong>Investimento Mínimo:</strong> {{fundoSelecionado.minimo}}
+          </div>
+        </div>
+        
+        <h3>Dados do Investidor</h3>
+        <form ng-submit="confirmarInvestimento()">
+          <input type="text" ng-model="investidor.nome" placeholder="Nome Completo" required>
+          <input type="email" ng-model="investidor.email" placeholder="Email" required>
+          <input type="tel" ng-model="investidor.telefone" placeholder="Telefone" required>
+          <input type="text" ng-model="investidor.cpf" placeholder="CPF" required>
+          <input type="number" ng-model="investidor.valor" placeholder="Valor do Investimento (min. R$ 10.000)" min="10000" required>
+          
+          <div class="disclaimer">
+            <p><small><i class="fas fa-info-circle"></i> Investimentos em fundos envolvem riscos. Rentabilidade passada não é garantia de rentabilidade futura. Leia o regulamento antes de investir.</small></p>
+          </div>
+          
+          <button type="submit" class="submit-button">Confirmar Investimento</button>
+        </form>
+      </div>
+      
+      <div ng-if="investimentoConfirmado" class="success-animation">
+        <div class="checkmark-circle">
+          <div class="checkmark"></div>
+        </div>
+        <h2>Investimento Recebido!</h2>
+        <p>Obrigado, {{investidor.nome}}!</p>
+        <p>Você será redirecionado para o Banco Bradesco para concluir a operação.</p>
+        <p class="invest-details">
+          <strong>Fundo:</strong> {{fundoSelecionado.nome}}<br>
+          <strong>Valor:</strong> R$ {{investidor.valor | number:2}}
+        </p>
+        <a href="https://banco.bradesco" target="_blank" class="submit-button">Ir para Banco Bradesco</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Moskito Software LTDA - Todos os direitos reservados</p>
+      <p>CNPJ: 87.781.859/0001-63 | Rating: C- Perspectiva Estável</p>
+    </div>
+  </footer>
+
+  <script>
+    var app = angular.module('investApp', []);
+    
+    app.controller('InvestController', function($scope) {
+      $scope.fundos = [
+        {
+          nome: 'Fundo Tech Innovation',
+          descricao: 'Investimento focado em empresas de tecnologia emergentes e inovação digital',
+          rentabilidade: '4,4% ao mês',
+          minimo: 'R$ 10.000,00',
+          prazo: '12 meses',
+          risco: 'Moderado',
+          icon: 'fas fa-rocket'
+        },
+        {
+          nome: 'Fundo Software Assets',
+          descricao: 'Investimento em ativos de software e propriedade intelectual tecnológica',
+          rentabilidade: '4,4% ao mês',
+          minimo: 'R$ 10.000,00',
+          prazo: '18 meses',
+          risco: 'Moderado',
+          icon: 'fas fa-code'
+        },
+        {
+          nome: 'Fundo Cloud Infrastructure',
+          descricao: 'Investimento em infraestrutura cloud e data centers de última geração',
+          rentabilidade: '4,4% ao mês',
+          minimo: 'R$ 10.000,00',
+          prazo: '24 meses',
+          risco: 'Baixo',
+          icon: 'fas fa-cloud'
+        },
+        {
+          nome: 'Fundo Digital Transformation',
+          descricao: 'Investimento em projetos de transformação digital e automação empresarial',
+          rentabilidade: '4,4% ao mês',
+          minimo: 'R$ 10.000,00',
+          prazo: '12 meses',
+          risco: 'Moderado-Alto',
+          icon: 'fas fa-digital-tachograph'
+        }
+      ];
+      
+      $scope.fundoSelecionado = null;
+      $scope.investimentoConfirmado = false;
+      $scope.investidor = {};
+      
+      $scope.investir = function(fundo) {
+        $scope.fundoSelecionado = fundo;
+        $scope.investimentoConfirmado = false;
+        $scope.investidor = {};
+      };
+      
+      $scope.fecharFundo = function() {
+        $scope.fundoSelecionado = null;
+        $scope.investimentoConfirmado = false;
+      };
+      
+      $scope.fecharModal = function(event) {
+        if (event.target.className === 'modal active') {
+          $scope.fecharFundo();
+        }
+      };
+      
+      $scope.confirmarInvestimento = function() {
+        console.log('Investimento confirmado:', $scope.investidor, 'Fundo:', $scope.fundoSelecionado.nome);
+        $scope.investimentoConfirmado = true;
+      };
+    });
+  </script>
+
+  <style>
+    .hero-invest {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+      color: white;
+      padding: 150px 0 80px;
+      text-align: center;
+      margin-top: 60px;
+    }
+    
+    .hero-invest h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .rating-badge {
+      display: inline-flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      background: rgba(255,255,255,0.1);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+    }
+    
+    .rating, .perspectiva {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    
+    .invest-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .info-card {
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+    
+    .info-card i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .info-card h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .fundos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .fundo-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    
+    .fundo-card:hover {
+      border-color: #00d4ff;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+    }
+    
+    .fundo-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .fundo-icon i {
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    .fundo-card h3 {
+      color: #1a1a2e;
+      text-align: center;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    
+    .fundo-desc {
+      color: #666;
+      text-align: center;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    .fundo-details {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .detail-item:last-child {
+      border-bottom: none;
+    }
+    
+    .detail-item .label {
+      color: #666;
+    }
+    
+    .detail-item .value {
+      font-weight: bold;
+      color: #1a1a2e;
+    }
+    
+    .risk-Baixo { color: #28a745; }
+    .risk-Moderado { color: #ffc107; }
+    .risk-Moderado-Alto { color: #fd7e14; }
+    
+    .invest-button {
+      width: 100%;
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+    
+    .invest-button:hover {
+      transform: translateY(-2px);
+    }
+    
+    .bradesco-link {
+      text-align: center;
+      padding: 3rem 0;
+    }
+    
+    .bradesco-link p {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .bradesco-btn {
+      display: inline-block;
+      background: #cc092f;
+      color: white;
+      padding: 15px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    
+    .bradesco-btn:hover {
+      background: #a00725;
+      transform: translateY(-2px);
+    }
+    
+    .invest-summary {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+    }
+    
+    .summary-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+    
+    .disclaimer {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .invest-details {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      line-height: 2;
+    }
+    
+    @media (max-width: 768px) {
+      .invest-info,
+      .fundos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</body>
+</html>

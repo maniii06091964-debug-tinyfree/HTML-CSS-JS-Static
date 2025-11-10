@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vagas de Emprego - Moskito Software | Rondonópolis, Cuiabá, Jaciara MT</title>
+  <meta name="description" content="Vagas de emprego em Rondonópolis, Cuiabá, Jaciara, Dom Aquino, Campo Verde e São Pedro da Cipa. Moskito Software contrata profissionais de TI com salários competitivos.">
+  <meta name="keywords" content="vaga de emprego rondonopolis, vaga de emprego jaciara, vaga de emprego cuiaba, vaga de emprego dom aquino, vaga de emprego campo verde, vaga de emprego são pedro da cipa, vagas TI mato grosso">
+  <link rel="canonical" href="https://moskitosoftware.com.br/vagas.html">
+  <link href="style.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  
+  <!-- JSON-LD para Google Jobs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "JobPosting",
+    "title": "Desenvolvedor Full Stack",
+    "description": "Desenvolvedor Full Stack para atuar em projetos inovadores",
+    "identifier": { "@type": "PropertyValue", "name": "Moskito Software", "value": "DEV-001" },
+    "datePosted": "2025-01-15",
+    "validThrough": "2025-04-15",
+    "employmentType": "FULL_TIME",
+    "hiringOrganization": { "@type": "Organization", "name": "Moskito Software LTDA", "sameAs": "https://moskitosoftware.com.br", "logo": "https://moskitosoftware.com.br/images/logo.png" },
+    "jobLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "streetAddress": "Rua Mato Grosso, 557", "addressLocality": "Rondonópolis", "addressRegion": "MT", "postalCode": "78705-277", "addressCountry": "BR" } },
+    "baseSalary": { "@type": "MonetaryAmount", "currency": "BRL", "value": { "@type": "QuantitativeValue", "minValue": 4500, "maxValue": 5500, "unitText": "MONTH" } }
+  }
+  </script>
+</head>
+<body ng-app="vagasApp" ng-controller="VagasController">
+  
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Moskito Software</h1>
+        <p class="tagline">Carreiras</p>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="#vagas">Vagas</a></li>
+        <li><a href="investimentos.html">Investimentos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero-vagas">
+    <div class="container">
+      <h1>Trabalhe Conosco</h1>
+      <p>Faça parte do time que transforma negócios com tecnologia</p>
+    </div>
+  </section>
+
+  <section id="vagas" class="section">
+    <div class="container">
+      <h2>Vagas Disponíveis</h2>
+      
+      <div class="filters">
+        <input type="text" ng-model="searchText" placeholder="Buscar vagas..." class="search-input">
+        <select ng-model="cidadeFiltro" class="filter-select">
+          <option value="">Todas as Cidades</option>
+          <option value="Rondonópolis">Rondonópolis</option>
+          <option value="Cuiabá">Cuiabá</option>
+          <option value="Jaciara">Jaciara</option>
+          <option value="Dom Aquino">Dom Aquino</option>
+          <option value="Campo Verde">Campo Verde</option>
+          <option value="São Pedro da Cipa">São Pedro da Cipa</option>
+        </select>
+      </div>
+
+      <div class="vagas-grid">
+        <div class="vaga-card" ng-repeat="vaga in vagas | filter:searchText | filter:{cidade: cidadeFiltro}" ng-click="abrirVaga(vaga)">
+          <div class="vaga-header">
+            <h3>{{vaga.titulo}}</h3>
+            <span class="vaga-cidade"><i class="fas fa-map-marker-alt"></i> {{vaga.cidade}}</span>
+          </div>
+          <p class="vaga-descricao">{{vaga.descricao}}</p>
+          <div class="vaga-footer">
+            <span class="vaga-salario"><i class="fas fa-money-bill-wave"></i> {{vaga.salario}}</span>
+            <span class="vaga-tipo">{{vaga.tipo}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Candidatura -->
+  <div class="modal" ng-class="{active: vagaSelecionada}" ng-click="fecharModal($event)">
+    <div class="modal-content" ng-click="$event.stopPropagation()">
+      <button class="close-modal" ng-click="fecharVaga()">&times;</button>
+      
+      <div ng-if="!candidaturaEnviada">
+        <h2>{{vagaSelecionada.titulo}}</h2>
+        <p><strong>Localização:</strong> {{vagaSelecionada.cidade}}</p>
+        <p><strong>Salário:</strong> {{vagaSelecionada.salario}}</p>
+        <p><strong>Tipo:</strong> {{vagaSelecionada.tipo}}</p>
+        <p class="vaga-descricao-full">{{vagaSelecionada.descricaoCompleta}}</p>
+        
+        <h3>Candidate-se</h3>
+        <form ng-submit="enviarCandidatura()">
+          <input type="text" ng-model="candidato.nome" placeholder="Nome Completo" required>
+          <input type="email" ng-model="candidato.email" placeholder="Email" required>
+          <input type="tel" ng-model="candidato.telefone" placeholder="Telefone" required>
+          <input type="text" ng-model="candidato.cidade" placeholder="Cidade" required>
+          
+          <div class="file-upload">
+            <label for="curriculo">
+              <i class="fas fa-upload"></i> Anexar Currículo (PDF)
+              <input type="file" id="curriculo" accept=".pdf" ng-model="candidato.curriculo" onchange="angular.element(this).scope().handleFileSelect(this)">
+            </label>
+            <span ng-if="nomeArquivo">{{nomeArquivo}}</span>
+          </div>
+          
+          <textarea ng-model="candidato.mensagem" placeholder="Conte-nos sobre você..." rows="4"></textarea>
+          
+          <button type="submit" class="submit-button">Enviar Candidatura</button>
+        </form>
+      </div>
+      
+      <div ng-if="candidaturaEnviada" class="success-animation">
+        <div class="checkmark-circle">
+          <div class="checkmark"></div>
+        </div>
+        <h2>Currículo Enviado com Sucesso!</h2>
+        <p>Obrigado por se candidatar, {{candidato.nome}}!</p>
+        <p>Entraremos em contato em breve.</p>
+        <button class="submit-button" ng-click="fecharVaga()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Moskito Software LTDA - Todos os direitos reservados</p>
+      <p>CNPJ: 87.781.859/0001-63</p>
+    </div>
+  </footer>
+
+  <script>
+    var app = angular.module('vagasApp', []);
+    
+    app.controller('VagasController', function($scope) {
+      $scope.vagas = [
+        { titulo: 'Desenvolvedor Full Stack', cidade: 'Rondonópolis', salario: 'R$ 4.500 - R$ 5.500', tipo: 'CLT', descricao: 'Desenvolvimento de aplicações web modernas', descricaoCompleta: 'Buscamos desenvolvedor Full Stack com experiência em React, Node.js e bancos de dados relacionais. Trabalho em equipe ágil com metodologia Scrum.' },
+        { titulo: 'Desenvolvedor Front-end', cidade: 'Cuiabá', salario: 'R$ 3.800 - R$ 4.800', tipo: 'CLT', descricao: 'Criação de interfaces responsivas e modernas', descricaoCompleta: 'Desenvolvedor Front-end para criar interfaces web responsivas usando React, Angular ou Vue.js. Conhecimento em CSS3, HTML5 e JavaScript ES6+.' },
+        { titulo: 'Desenvolvedor Back-end', cidade: 'Rondonópolis', salario: 'R$ 4.200 - R$ 5.200', tipo: 'CLT', descricao: 'Desenvolvimento de APIs e microsserviços', descricaoCompleta: 'Desenvolvedor Back-end para construir APIs REST, microsserviços e integração com bancos de dados. Experiência com Node.js, Python ou Java.' },
+        { titulo: 'Desenvolvedor Mobile', cidade: 'Cuiabá', salario: 'R$ 4.000 - R$ 5.000', tipo: 'CLT', descricao: 'Desenvolvimento de apps iOS e Android', descricaoCompleta: 'Desenvolvedor Mobile para criar aplicativos nativos ou híbridos para iOS e Android. Conhecimento em React Native, Flutter ou Swift/Kotlin.' },
+        { titulo: 'Gerente de TI', cidade: 'Rondonópolis', salario: 'R$ 12.800', tipo: 'CLT', descricao: 'Gestão de equipe de tecnologia', descricaoCompleta: 'Gerente de TI para liderar equipe técnica, definir estratégias de tecnologia e gerenciar projetos complexos. Experiência comprovada em gestão de times.' },
+        { titulo: 'Analista de Sistemas', cidade: 'Jaciara', salario: 'R$ 3.500 - R$ 4.500', tipo: 'CLT', descricao: 'Análise e modelagem de sistemas', descricaoCompleta: 'Analista de Sistemas para levantamento de requisitos, modelagem UML e documentação técnica. Experiência com metodologias ágeis.' },
+        { titulo: 'DevOps Engineer', cidade: 'Rondonópolis', salario: 'R$ 5.000 - R$ 5.500', tipo: 'CLT', descricao: 'Automação e infraestrutura', descricaoCompleta: 'DevOps Engineer para CI/CD, containerização com Docker, orquestração Kubernetes e cloud AWS/Azure.' },
+        { titulo: 'DBA - Administrador de Banco de Dados', cidade: 'Cuiabá', salario: 'R$ 4.500 - R$ 5.500', tipo: 'CLT', descricao: 'Administração de bancos de dados', descricaoCompleta: 'DBA para administrar bancos PostgreSQL, MySQL, SQL Server. Otimização de queries, backup e recovery.' },
+        { titulo: 'Analista de Segurança da Informação', cidade: 'Rondonópolis', salario: 'R$ 4.800 - R$ 5.500', tipo: 'CLT', descricao: 'Segurança cibernética e compliance', descricaoCompleta: 'Analista de Segurança para implementar políticas de segurança, auditorias, testes de penetração e conformidade LGPD.' },
+        { titulo: 'UX/UI Designer', cidade: 'Cuiabá', salario: 'R$ 3.200 - R$ 4.200', tipo: 'CLT', descricao: 'Design de experiência do usuário', descricaoCompleta: 'Designer UX/UI para criar wireframes, protótipos e interfaces visuais. Domínio de Figma, Adobe XD e princípios de usabilidade.' },
+        { titulo: 'Analista de Suporte Técnico', cidade: 'Dom Aquino', salario: 'R$ 2.500 - R$ 3.200', tipo: 'CLT', descricao: 'Suporte técnico a clientes', descricaoCompleta: 'Analista de Suporte para atendimento N2/N3, troubleshooting de sistemas e documentação de incidentes.' },
+        { titulo: 'Desenvolvedor Python', cidade: 'Rondonópolis', salario: 'R$ 4.000 - R$ 5.000', tipo: 'CLT', descricao: 'Desenvolvimento com Python', descricaoCompleta: 'Desenvolvedor Python para automações, APIs REST com Django/Flask e análise de dados.' },
+        { titulo: 'Desenvolvedor Java', cidade: 'Cuiabá', salario: 'R$ 4.200 - R$ 5.200', tipo: 'CLT', descricao: 'Desenvolvimento Java enterprise', descricaoCompleta: 'Desenvolvedor Java para aplicações enterprise com Spring Boot, JPA/Hibernate e microsserviços.' },
+        { titulo: 'Analista de Qualidade (QA)', cidade: 'Campo Verde', salario: 'R$ 3.000 - R$ 4.000', tipo: 'CLT', descricao: 'Testes e garantia de qualidade', descricaoCompleta: 'Analista QA para testes manuais e automatizados, criação de casos de teste e automação com Selenium/Cypress.' },
+        { titulo: 'Scrum Master', cidade: 'Rondonópolis', salario: 'R$ 4.500 - R$ 5.500', tipo: 'CLT', descricao: 'Facilitação de metodologias ágeis', descricaoCompleta: 'Scrum Master certificado para facilitar cerimônias ágeis, remover impedimentos e coaching de times.' },
+        { titulo: 'Product Owner', cidade: 'Cuiabá', salario: 'R$ 5.000 - R$ 5.500', tipo: 'CLT', descricao: 'Gestão de produto', descricaoCompleta: 'Product Owner para definir roadmap, priorizar backlog e garantir valor de negócio dos produtos.' },
+        { titulo: 'Analista de Business Intelligence', cidade: 'Rondonópolis', salario: 'R$ 4.000 - R$ 5.000', tipo: 'CLT', descricao: 'Análise de dados e dashboards', descricaoCompleta: 'Analista BI para criar dashboards, relatórios com Power BI/Tableau e análise de dados com SQL.' },
+        { titulo: 'Desenvolvedor .NET', cidade: 'Jaciara', salario: 'R$ 4.000 - R$ 5.000', tipo: 'CLT', descricao: 'Desenvolvimento .NET Core', descricaoCompleta: 'Desenvolvedor .NET Core para aplicações web, APIs REST e integração com SQL Server.' },
+        { titulo: 'Arquiteto de Soluções', cidade: 'Rondonópolis', salario: 'R$ 5.200 - R$ 5.500', tipo: 'CLT', descricao: 'Arquitetura de sistemas', descricaoCompleta: 'Arquiteto de Soluções para definir arquitetura técnica, padrões de projeto e integração de sistemas.' },
+        { titulo: 'Engenheiro de Machine Learning', cidade: 'Cuiabá', salario: 'R$ 5.000 - R$ 5.500', tipo: 'CLT', descricao: 'Machine Learning e IA', descricaoCompleta: 'Engenheiro ML para desenvolver modelos de IA, processamento de linguagem natural e visão computacional.' },
+        { titulo: 'Analista de Infraestrutura', cidade: 'São Pedro da Cipa', salario: 'R$ 3.500 - R$ 4.500', tipo: 'CLT', descricao: 'Gestão de infraestrutura de TI', descricaoCompleta: 'Analista de Infraestrutura para administrar servidores, redes e serviços cloud AWS/Azure.' },
+        { titulo: 'Desenvolvedor React', cidade: 'Rondonópolis', salario: 'R$ 4.200 - R$ 5.200', tipo: 'CLT', descricao: 'Desenvolvimento React especializado', descricaoCompleta: 'Desenvolvedor React para SPAs, hooks, Redux, Context API e integração com APIs REST.' },
+        { titulo: 'Analista de Dados', cidade: 'Cuiabá', salario: 'R$ 3.800 - R$ 4.800', tipo: 'CLT', descricao: 'Análise e ciência de dados', descricaoCompleta: 'Analista de Dados para análise exploratória, visualização com Python/R e storytelling com dados.' },
+        { titulo: 'Técnico de Suporte', cidade: 'Dom Aquino', salario: 'R$ 2.000 - R$ 2.800', tipo: 'CLT', descricao: 'Suporte técnico N1', descricaoCompleta: 'Técnico de Suporte para atendimento N1, instalação de software, manutenção de hardware.' },
+        { titulo: 'Coordenador de Projetos', cidade: 'Rondonópolis', salario: 'R$ 4.800 - R$ 5.500', tipo: 'CLT', descricao: 'Coordenação de projetos de TI', descricaoCompleta: 'Coordenador de Projetos para gestão de cronogramas, recursos, riscos e stakeholders em projetos de software.' }
+      ];
+      
+      $scope.vagaSelecionada = null;
+      $scope.candidaturaEnviada = false;
+      $scope.candidato = {};
+      $scope.nomeArquivo = '';
+      $scope.searchText = '';
+      $scope.cidadeFiltro = '';
+      
+      $scope.abrirVaga = function(vaga) {
+        $scope.vagaSelecionada = vaga;
+        $scope.candidaturaEnviada = false;
+        $scope.candidato = {};
+        $scope.nomeArquivo = '';
+      };
+      
+      $scope.fecharVaga = function() {
+        $scope.vagaSelecionada = null;
+        $scope.candidaturaEnviada = false;
+      };
+      
+      $scope.fecharModal = function(event) {
+        if (event.target.className === 'modal active') {
+          $scope.fecharVaga();
+        }
+      };
+      
+      $scope.handleFileSelect = function(input) {
+        if (input.files && input.files[0]) {
+          $scope.$apply(function() {
+            $scope.nomeArquivo = input.files[0].name;
+          });
+        }
+      };
+      
+      $scope.enviarCandidatura = function() {
+        console.log('Candidatura enviada:', $scope.candidato, 'para vaga:', $scope.vagaSelecionada.titulo);
+        $scope.candidaturaEnviada = true;
+      };
+    });
+  </script>
+
+  <style>
+    .hero-vagas {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+      padding: 150px 0 80px;
+      text-align: center;
+      margin-top: 60px;
+    }
+    
+    .hero-vagas h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .search-input, .filter-select {
+      flex: 1;
+      min-width: 250px;
+      padding: 12px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    
+    .vagas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    
+    .vaga-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    
+    .vaga-card:hover {
+      border-color: #00d4ff;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+    }
+    
+    .vaga-header {
+      margin-bottom: 1rem;
+    }
+    
+    .vaga-header h3 {
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .vaga-cidade {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .vaga-descricao {
+      color: #666;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    
+    .vaga-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+    
+    .vaga-salario {
+      color: #00d4ff;
+      font-weight: bold;
+    }
+    
+    .vaga-tipo {
+      background: #e8f8ff;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: #0099cc;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      overflow-y: auto;
+    }
+    
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #999;
+    }
+    
+    .modal-content h2 {
+      color: #1a1a2e;
+      margin-bottom: 1rem;
+    }
+    
+    .modal-content h3 {
+      color: #1a1a2e;
+      margin: 2rem 0 1rem;
+    }
+    
+    .vaga-descricao-full {
+      line-height: 1.8;
+      margin: 1rem 0;
+    }
+    
+    .modal-content input,
+    .modal-content textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    
+    .file-upload {
+      margin-bottom: 1rem;
+    }
+    
+    .file-upload label {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .file-upload label:hover {
+      background: #e0e0e0;
+    }
+    
+    .file-upload input[type="file"] {
+      display: none;
+    }
+    
+    .success-animation {
+      text-align: center;
+      padding: 2rem 0;
+    }
+    
+    .checkmark-circle {
+      width: 100px;
+      height: 100px;
+      background: #00d4ff;
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: scaleIn 0.5s ease-out;
+    }
+    
+    .checkmark {
+      width: 40px;
+      height: 70px;
+      border: solid white;
+      border-width: 0 8px 8px 0;
+      transform: rotate(45deg);
+      animation: checkmark 0.5s ease-out 0.3s both;
+    }
+    
+    @keyframes scaleIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+    
+    @keyframes checkmark {
+      from { height: 0; }
+      to { height: 70px; }
+    }
+    
+    .success-animation h2 {
+      color: #00d4ff;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .vagas-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .filters {
+        flex-direction: column;
+      }
+      
+      .modal-content {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</body>
+</html>
